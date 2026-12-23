@@ -8,6 +8,8 @@ settings menu inside the game.
 
 It is a single DLL. It changes the game in memory only, so `ze.exe` is never modified.
 
+[Website](https://explay.github.io/modern-zoo-empire/) | [Strona po polsku](https://explay.github.io/modern-zoo-empire/pl.html) | [Download](https://github.com/explay/modern-zoo-empire/releases/latest)
+
 ![Original game compared with Modern Zoo Empire](docs/before-after.jpg)
 
 ## What it does
