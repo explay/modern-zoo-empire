@@ -18,7 +18,7 @@ $imports = @{
              'Sleep@4','TerminateProcess@8','VirtualAlloc@16','VirtualFree@12','VirtualProtect@16','VirtualQuery@12','WriteFile@20',
              'WritePrivateProfileStringA@16','lstrcatA@8','lstrcmpiA@8','lstrcpynA@12','lstrlenA@4'
   user32   = 'CallWindowProcA@20','ClientToScreen@8','ClipCursor@4','CreateWindowExA@48','DrawTextA@20','FillRect@12','GetAsyncKeyState@4',
-             'GetCursorPos@4','GetDC@4','GetForegroundWindow@0','GetKeyNameTextA@12','GetMonitorInfoA@8','GetSystemMetrics@4','GetWindowRect@8',
+             'GetCursorPos@4','GetDC@4','GetForegroundWindow@0','GetKeyNameTextA@12','GetKeyboardLayout@4','GetMonitorInfoA@8','GetSystemMetrics@4','GetWindowRect@8',
              'MapVirtualKeyA@8','MonitorFromWindow@8','ReleaseDC@8','SendMessageA@16','SetCursorPos@8','SetProcessDPIAware@0','SetWindowLongA@12',
              'SetWindowPos@28','ShowWindow@8','wsprintfA'
   gdi32    = 'CreateCompatibleDC@4','CreateDIBSection@24','CreateFontA@56','CreateSolidBrush@4','DeleteDC@4','DeleteObject@4','GdiFlush@0',
@@ -44,7 +44,7 @@ foreach ($v in '121', '122') {
   $s = "$o\src_$v"; New-Item -ItemType Directory -Force $s | Out-Null
   $map = @{}
   if ($v -ne '121') { Get-Content "$src\addr_$v.txt" | Where-Object { $_ -notmatch '^#' } | ForEach-Object { $a, $b = $_ -split ' '; $map[$a] = $b } }
-  $files = 'zemod.c', 'd3dhook.h', 'menu.h', 'fonts.h', 'testmode.h'
+  $files = 'zemod.c', 'd3dhook.h', 'menu.h', 'fonts.h', 'polish.h', 'testmode.h'
   if ($Personal) { $files += 'personal.h' }
   foreach ($f in $files) {
     $c = [IO.File]::ReadAllText("$src\$f")

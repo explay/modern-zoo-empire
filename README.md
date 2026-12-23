@@ -20,6 +20,7 @@ It is a single DLL. It changes the game in memory only, so `ze.exe` is never mod
 - **Better camera**: zooms out further, adjustable zoom speed, drag the zoo with the middle mouse button
 - **No more flickering** water and distant models
 - **Fixes**: zoo photos no longer come out black, the brightness slider works in a window, and
+  Alt+C screenshots no longer crash the game on wide screens, and
   the picture comes back by itself after the monitor slept or the display mode changed
 - **Quiet in the background**: mutes and slows down while you use another program
 
@@ -36,6 +37,9 @@ Everything can be changed in the game: press **Insert**.
 
 Older English copies: install the [official patches](https://community.pcgamingwiki.com/files/file/836-zoo-empire-official-patches/)
 1.20 and then 1.22 first. The version is shown in the corner of the main menu.
+
+Polish copies: 1.21 works as it is. For 1.22, install only `ze.exe` from the 1.22 patch, because its other files
+are English; the mod adds the Polish letters that this version lacks.
 
 With any other `ze.exe` the mod switches itself off and says so in `zemod.log`.
 You need your own copy of the game; nothing from it is included here.
@@ -105,6 +109,7 @@ You need Windows PowerShell and a MinGW-w64 GCC in `PATH`; a 64-bit-only one is 
 | `src/d3dhook.h` | Direct3D 9: resolution, antialiasing, water, photos, brightness, frame pacing |
 | `src/menu.h` | settings menu, input, background behaviour |
 | `src/fonts.h` | sharp font generator |
+| `src/polish.h` | Polish letters in version 1.22 |
 | `src/testmode.h` | off-screen scripted test mode, only in `-Test` builds |
 | `src/addr_122.txt` | version 1.21 addresses translated to version 1.22 |
 

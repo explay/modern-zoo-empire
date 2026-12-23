@@ -15,7 +15,7 @@
 typedef void (__attribute__((thiscall)) *SetRate_t)(void *, int, int, int, DWORD);
 
 static char g_dir[MAX_PATH], g_ini[MAX_PATH];
-#define VERSION "1.1"
+#define VERSION "1.2"
 static int g_fps, g_fill = 1, g_fonts = 1;
 static HANDLE g_log = INVALID_HANDLE_VALUE;
 
@@ -323,6 +323,22 @@ static void patch_drag(void)
     p[0] = 0xe8; *(int *)(p + 1) = (int)drag_hook - (int)(p + 5); *(DWORD *)(p + 5) = 0x90909090;
 }
 
+/* The game's own screenshot (Alt+C) keeps one row in a buffer for 1024 pixels and crashed with wider screens.
+ * It also did not pad the rows to 4 bytes, so at widths like 1366 the picture came out broken. */
+static BYTE shot_row[16384 * 3 + 16];
+void shot_pad(void);
+__asm__(".globl _shot_pad\n_shot_pad:\n movl -0x40(%ebp), %edx\n leal 3(%edx,%edx,2), %edx\n andl $-4, %edx\n ret\n");
+static void patch_shot(void)
+{
+    static const DWORD at[] = { 0x62a884, 0x62a8dc, 0x62aa16 }; int i;
+    for (i = 0; i < 3; i++) { BYTE *p = (BYTE *)at[i]; if (p[0] != 0x8d || (p[1] & 0xc7) != 0x85 || *(int *)(p + 2) != -0xd68) return; }
+    for (i = 0; i < 3; i++) { BYTE *p = (BYTE *)at[i]; if (!writable(p, 6)) return;
+        p[0] = 0xb8 + (p[1] >> 3 & 7); *(DWORD *)(p + 1) = (DWORD)shot_row; p[5] = 0x90; }
+    { BYTE *p = (BYTE *)0x62a86c; if (*(DWORD *)p == 0x6bc0558b && writable(p, 6)) { p[0] = 0xe8; *(int *)(p + 1) = (int)shot_pad - (int)(p + 5); p[5] = 0x90; } }
+}
+
+#include "polish.h"
+
 #ifdef PERSONAL
 #include "personal.h" /* your own additions: defines patch_personal(); ignored by git */
 #endif
@@ -454,6 +470,8 @@ void zemod_init(HINSTANCE self)
     patch_camera();
     patch_glide();
     patch_drag();
+    patch_polish();
+    patch_shot();
     patch_water();
 #ifdef PERSONAL
     patch_personal();

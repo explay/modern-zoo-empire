@@ -139,6 +139,8 @@ static void test_tick(IDirect3DDevice9 *d)
     while (*t_pos == ';' || *t_pos == ' ' || *t_pos == '\r' || *t_pos == '\n') t_pos++;
     if (!*t_pos) return;
     if (t_word("goto")) { int x = t_num(), y = t_num(); *(int *)0x100705c = x; *(int *)0x1007060 = y; t_push(1, 0, 1); t_push(1, 0, (DWORD)-1); }
+    else if (t_word("dikdn")) { int k = t_num(); t_push(0, k, 0x80); t_dik[k & 255] = 0x80; t_until = now + 60; }
+    else if (t_word("dikup")) { int k = t_num(); t_push(0, k, 0); t_dik[k & 255] = 0; t_until = now + 60; }
     else if (t_word("lose")) t_lose = 1;
     else if (t_word("near")) t_nonear = !t_num();
     else if (t_word("rdown")) t_push(1, 13, 0x80);

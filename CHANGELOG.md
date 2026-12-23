@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2
+
+- Polish game files work with version 1.22: all texts show Polish letters, and they can be typed with right Alt
+- Fixed the game's own screenshot shortcut (Alt+C), which crashed or saved a broken picture on wide screens
+
 ## 1.1
 
 - Supports version 1.22; version 1.00 is no longer supported, install the official patches instead
