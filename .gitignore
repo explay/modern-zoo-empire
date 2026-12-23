@@ -1,0 +1,8 @@
+/build/
+*.log
+*.dll
+*.exe
+*.zf
+*.dds
+*.zip
+/src/personal.h

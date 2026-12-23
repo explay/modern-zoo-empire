@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happens?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Game version and language
+      placeholder: 1.22, English
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows version, graphics card, monitor
+      placeholder: Windows 11, Radeon RX 9070 XT, 2560x1440 at 170 Hz
+  - type: textarea
+    attributes:
+      label: zemod.log
+      description: The file is in the game folder. Copy it before starting the game again.
+      render: text
